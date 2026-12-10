@@ -178,10 +178,6 @@ var T=[
 "Handy ist heutzutage sehr praktisch. Schreiben Sie einen Beitrag darüber (ca. 100 Wörter):|Wie lange pro Tag und wozu benutzen Sie Handy?|In welchen Aspekten ist Handy praktischer als Computer?|Welche Probleme gibt es, wenn man süchtig nach Handy ist?|Wie kann man die Nutzung des Handys kontrollieren?",
 "Sie haben Ihren Job gewechselt. Schreiben Sie Ihren Eltern einen Brief (ca. 100 Wörter):|Was ist Ihr neuer Job und wo ist Ihr neuer Arbeitsplatz?|Erklären Sie, warum Sie Ihren Job gewechselt haben.|Was sind Ihre Aufgaben in diesem neuen Job?|Sie wollen Ihre Eltern besuchen. Schreiben Sie, wann Sie kommen werden."
 ];
-// Zusätzliche B1-Themen aus dem bereitgestellten PDF (nur Themenüberschriften; Schreibfragen sind Übungsfragen).
-var PDF_THEMES = [{"page":3,"title":"Sehenswürdigkeiten"},{"page":4,"title":"Kommunikation im Alltag"},{"page":5,"title":"Freizeitprogramme im Sommer"},{"page":6,"title":"Medien"},{"page":7,"title":"Gesundheit und Krankheiten"},{"page":8,"title":"Deutschsprachige Länder und ihre Spezialitäten"},{"page":9,"title":"Reisen und Verkehr"},{"page":10,"title":"Das kulturelle Leben an meinem Wohnort"},{"page":11,"title":"Lernen und Arbeiten"},{"page":12,"title":"Online-Dienstleistungen"},{"page":13,"title":"Gesunde Lebensweise"},{"page":14,"title":"Kommunikation unter Jugendlichen"},{"page":15,"title":"Sport als Hobby"},{"page":16,"title":"Reisen"},{"page":17,"title":"Das Individuum und das alltägliche Leben"},{"page":18,"title":"Beziehungen unter Jugendlichen"},{"page":19,"title":"Kinder und Erwachsene und ihre Hobbys"},{"page":20,"title":"Einkaufen"},{"page":21,"title":"Sport für Jung und Alt"},{"page":22,"title":"Freizeitmöglichkeiten im Winter und Sommer"},{"page":23,"title":"Öffentliche Verkehrsmittel"},{"page":24,"title":"Gruppenreisen"},{"page":25,"title":"Alleine reisen"},{"page":26,"title":"Familienfeste"},{"page":27,"title":"Lebensformen"},{"page":28,"title":"Die schönste Jahreszeit"},{"page":29,"title":"Wohnung und Wohnort"},{"page":30,"title":"Tiere am Wohnort"},{"page":31,"title":"Nachrichten"},{"page":32,"title":"Hobbys"},{"page":33,"title":"Kauf von Lebensmitteln"},{"page":34,"title":"Arbeitsplätze"},{"page":35,"title":"Kommunikation mit Familienmitgliedern"},{"page":36,"title":"Das Leben außerhalb der Großstadt"},{"page":37,"title":"Kulturelle Veranstaltungen online"},{"page":38,"title":"Essgewohnheiten"},{"page":39,"title":"Produkte aus Deutschland, Österreich und der Schweiz"},{"page":40,"title":"Zeit mit der Familie verbringen"},{"page":41,"title":"Parks in der Stadt"},{"page":42,"title":"Tages- und Wocheneinkauf"},{"page":43,"title":"Lernen ein Leben lang"},{"page":44,"title":"Zwischenmenschliche Beziehungen"},{"page":45,"title":"Möglichkeiten zur Kommunikation"},{"page":46,"title":"Mensch und Natur"},{"page":47,"title":"Winter in der Stadt und auf dem Land"},{"page":48,"title":"Beim Zahnarzt"},{"page":49,"title":"Kontakte und Beziehungen online"},{"page":50,"title":"Dienstleistungen"},{"page":51,"title":"Lerngewohnheiten"},{"page":52,"title":"Zwischenmenschliche Beziehungen"},{"page":53,"title":"Individuum und Aussehen"},{"page":54,"title":"Extremsport"}];
-T.push.apply(T, PDF_THEMES.map(function(x){return "Schreiben Sie einen kurzen Text (ca. 100 Wörter) zum Thema: „"+x.title+"“.|Was bedeutet dieses Thema für Sie?|Welche Erfahrungen haben Sie damit?|Welche Vorteile und Nachteile gibt es?|Wie ist Ihre persönliche Meinung dazu?";}));
-
 var SP=[3,11,15,17,19,21,23,27,33,43];
 var H=[
 {a:{x:"Liebe Hörerinnen und Hörer, willkommen zum Veranstaltungstipp der Woche. Am kommenden Samstag findet in unserer Stadt das große Sommerfest statt. Es beginnt um zehn Uhr auf dem Marktplatz und dauert bis Mitternacht. Der Eintritt ist frei. Für Kinder gibt es von zehn bis vierzehn Uhr ein buntes Programm mit Spielen und einem Zauberer. Um fünfzehn Uhr spielt die Stadtkapelle, und am Abend ab zwanzig Uhr tritt eine bekannte Rockband aus Hamburg auf. Wer Hunger hat, findet viele Stände mit Würstchen, Salaten und Kuchen. Ein Würstchen kostet drei Euro. Parkplätze sind knapp, deshalb bittet die Stadt alle, mit dem Bus zu kommen. Die Linie fünf fährt an diesem Tag alle zehn Minuten direkt zum Marktplatz. Bei Regen findet das Fest in der Stadthalle statt. Weitere Informationen gibt es im Internet auf der Seite der Stadt. Wir wünschen Ihnen viel Spaß!",q:[["An welchem Tag ist das Fest?",["Freitag","Samstag","Sonntag"],1],["Wo beginnt das Fest?",["Im Park","Auf dem Marktplatz","In der Stadthalle"],1],["Wann beginnt es?",["Um neun Uhr","Um zehn Uhr","Um zwölf Uhr"],1],["Wie lange dauert es?",["Bis 18 Uhr","Bis 22 Uhr","Bis Mitternacht"],2],["Was kostet der Eintritt?",["Nichts","Drei Euro","Zehn Euro"],0],["Was gibt es für Kinder?",["Ein Kino","Spiele und einen Zauberer","Einen Zoo"],1],["Wann spielt die Stadtkapelle?",["Um 15 Uhr","Um 18 Uhr","Um 20 Uhr"],0],["Woher kommt die Rockband?",["Aus Berlin","Aus Hamburg","Aus München"],1],["Was kostet ein Würstchen?",["Zwei Euro","Drei Euro","Fünf Euro"],1],["Wie soll man zum Fest kommen?",["Mit dem Auto","Mit dem Fahrrad","Mit dem Bus"],2]]},
@@ -189,20 +185,75 @@ b:{x:"Guten Tag, hier spricht Frau Neumann von der Fahrradwerkstatt Schulz. Sie 
 {a:{x:"Willkommen bei der Volkshochschule Neustadt. Im Herbst bieten wir wieder viele neue Kurse an. Der Anmeldeschluss ist der dreißigste September. Der Deutschkurs für Anfänger beginnt am sechsten Oktober und findet dienstags und donnerstags statt, jeweils von neunzehn bis einundzwanzig Uhr. Er kostet einhundertsechzig Euro. Der Kochkurs ist neu in unserem Programm. Er findet samstags statt und dauert vier Stunden, am Ende essen alle gemeinsam. Für Fotografie brauchen Sie eine eigene Kamera, aber keine Vorkenntnisse. Der Computerkurs ist für ältere Menschen gedacht und kostet nur fünfzig Euro. Wer sich anmelden möchte, kann das im Internet tun oder persönlich im Büro im zweiten Stock. Das Büro ist montags bis donnerstags von zehn bis sechzehn Uhr geöffnet. Bei einer Anmeldung bis zum fünfzehnten September gibt es zehn Prozent Rabatt. Alle Kurse finden im Hauptgebäude statt.",q:[["Wie heißt die Schule?",["Volkshochschule Neustadt","Sprachschule Lingua","Hochschule Berlin"],0],["Wann ist Anmeldeschluss?",["15. September","30. September","6. Oktober"],1],["Wann beginnt der Deutschkurs?",["6. Oktober","30. September","1. November"],0],["An welchen Tagen ist der Deutschkurs?",["Montag und Mittwoch","Dienstag und Donnerstag","Samstag und Sonntag"],1],["Was kostet der Deutschkurs?",["50 Euro","120 Euro","160 Euro"],2],["Was ist neu im Programm?",["Der Kochkurs","Der Computerkurs","Der Tanzkurs"],0],["Wie lange dauert der Kochkurs?",["Zwei Stunden","Vier Stunden","Sechs Stunden"],1],["Was braucht man für Fotografie?",["Eine Kamera","Ein Buch","Einen Computer"],0],["Für wen ist der Computerkurs?",["Für Kinder","Für ältere Menschen","Für Studenten"],1],["Wo ist das Büro?",["Im ersten Stock","Im zweiten Stock","Im Erdgeschoss"],1]]},
 b:{x:"Hallo Lisa, hier ist Max. Ich rufe an, weil ich am Samstag meinen dreißigsten Geburtstag feiere und dich gern einladen möchte. Die Party beginnt um achtzehn Uhr bei mir zu Hause in der Bahnhofstraße. Es kommen ungefähr zwanzig Leute, auch ein paar Kollegen aus meiner Firma. Ich grille im Garten, deshalb brauchst du keine Angst vor dem Hunger zu haben. Kannst du bitte einen Salat mitbringen? Mein Bruder Jonas kümmert sich um die Musik, und meine Schwester backt eine große Torte mit Erdbeeren. Wenn es regnet, feiern wir im Keller. Du kannst gern bei mir übernachten, ich habe ein Gästezimmer. Die Bahn aus deiner Stadt braucht etwa eine Stunde, und der Bahnhof ist nur fünf Minuten zu Fuß entfernt. Bitte sag mir bis Mittwoch, ob du kommst. Ruf mich einfach an oder schreib mir eine Nachricht. Ich freue mich sehr auf dich!",q:[["Wie heißt der Mann, der anruft?","max"],["Welchen Geburtstag feiert er?","30/dreissig"],["Um wie viel Uhr beginnt die Party?","18/achtzehn/sechs"],["In welcher Straße wohnt er?","bahnhof"],["Wie viele Leute kommen ungefähr?","20/zwanzig"],["Was macht er im Garten?","grill"],["Was soll Lisa mitbringen?","salat"],["Wer kümmert sich um die Musik?","jonas/bruder"],["Wo feiern sie, wenn es regnet?","keller"],["Bis wann soll Lisa antworten?","mittwoch"]]}}
 ];
+
+var TP=["Sehenswürdigkeiten","Kommunikation im Alltag","Freizeitprogramme im Sommer","Medien","Gesundheit und Krankheiten","Deutschsprachige Länder und Spezialitäten","Reisen und Verkehr","Kulturelles Leben in Tunesien","Lernen und Arbeiten","Online-Dienstleistungen","Gesunde Lebensweise","Kommunikation unter Jugendlichen","Sport als Hobby","Reisen","Das tägliche Leben von Menschen","Beziehungen zwischen Jugendlichen","Hobbys von Kindern und Erwachsenen","Einkaufen","Sport für Jung und Alt","Freizeitmöglichkeiten im Winter und Sommer","Öffentliche Verkehrsmittel","Gruppenreisen","Alleine reisen","Familienfeste","Lebensformen","Die vier Jahreszeiten","Wohnungen und Wohnorte","Tiere","Nachrichten","Ein Hobby","Lebensmittel einkaufen","Arbeitsplätze","Familie und Kommunikation","Leben auf dem Land","Online-Veranstaltungen","Essgewohnheiten","Produkte aus Deutschland, Österreich und der Schweiz","Schöne Momente mit der Familie","Parks in der Stadt","Täglicher und wöchentlicher Einkauf","Lernen in verschiedenen Lebensphasen","Wichtige Beziehungen","Kommunikation","Mensch und Natur","Winter in der Stadt und auf dem Land","Beim Zahnarzt","Kontakte und Beziehungen im Internet","Dienstleistungen","Lerngewohnheiten","Zwischenmenschliche Beziehungen","Individuum und Aussehen","Extremsport"];
+function micH(k){return '<p class="gt" id="mst'+k+'">Mikrofon wird vorbereitet …</p><div class="row"><button class="act" id="mon'+k+'">Aufnahme starten</button><button class="act" id="moff'+k+'" disabled>Stopp</button></div><textarea class="sp" id="mtx'+k+'" placeholder="Ihr Text erscheint hier. Sie können ihn auch tippen."></textarea>'}
+function mic(k){
+var E=function(i){return document.getElementById(i+k)},st=E("mst"),on=E("mon"),off=E("moff"),tx=E("mtx");
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,dict=null,base="",fin="",cur="";
+function sync(){tx.value=(fin+" "+cur).trim()}
+function idle(){on.disabled=false;off.disabled=true}
+function live(){on.disabled=true;off.disabled=false}
+function none(){st.textContent="Kein Mikrofon verfügbar. Bitte tippen Sie Ihren Text.";on.disabled=true}
+if(window.claude&&claude.use){claude.use("dictation").then(function(d){
+  if(!d){if(!SR)none();else st.textContent="Mikrofon bereit.";return}
+  dict=d;st.textContent="Mikrofon bereit.";
+  d.onPartial(function(e){cur=e.text;sync()});
+  d.onFinal(function(e){fin=(fin+" "+e.text).trim();cur="";sync()});
+  d.onState(function(e){if(e.state==="idle"){idle();cur="";sync();st.textContent="Aufnahme beendet."}});
+ }).catch(function(){if(!SR)none();else st.textContent="Mikrofon bereit."})}
+else if(SR){st.textContent="Mikrofon bereit."}else{none()}
+on.onclick=function(){
+  if(dict){dict.start().then(function(){st.textContent="Sie sprechen …";live()},function(e){st.textContent=e&&e.code==="not_granted"?"Bitte erlauben Sie den Mikrofonzugriff, damit Sie sprechen können.":"Die Aufnahme konnte nicht starten. Bitte erneut versuchen."});return}
+  if(!SR){none();return}
+  rec=new SR();rec.lang="de-DE";rec.continuous=true;rec.interimResults=true;base=fin;
+  rec.onresult=function(e){var f="",c="";for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)f+=e.results[i][0].transcript+" ";else c+=e.results[i][0].transcript}fin=(base+" "+f).trim();cur=c;sync()};
+  rec.onerror=function(e){st.textContent=e.error==="not-allowed"?"Bitte erlauben Sie den Mikrofonzugriff, damit Sie sprechen können.":"Die Aufnahme wurde unterbrochen."};
+  rec.onend=function(){idle();cur="";sync();st.textContent="Aufnahme beendet."};
+  try{rec.start();live();st.textContent="Sie sprechen …"}catch(x){st.textContent="Die Aufnahme konnte nicht starten."}
+};
+off.onclick=function(){if(dict){dict.stop().then(idle,idle)}if(rec){rec.stop()}idle()};
+(window.__stops=window.__stops||[]).push(function(){if(dict){dict.stop().catch(function(){})}if(rec){try{rec.stop()}catch(x){}}});
+return tx;
+}
+function spr(b){
+var pool=TP.slice().sort(function(){return Math.random()-.5}),P=[pool.slice(0,10),pool.slice(10,20)],pick=[-1,-1];
+window.__stops=[];
+window.__sm=function(){window.__stops.forEach(function(f){f()})};
+b.innerHTML='<div class="de">'
++'<div class="pn" data-p="0"><h3>Teil 1 · Vorstellung</h3><p>Stellen Sie sich kurz vor: Name, Alter, Wohnort, Beruf oder Schule und Hobbys.</p>'+micH(1)+'<button class="act" id="s1">Weiter zu Teil 2</button></div>'
++'<div class="pn" data-p="1" style="display:none"><h3>Teil 2 · Thema wählen</h3><p>Wählen Sie eine Nummer. Danach können Sie das Thema nicht mehr wechseln.</p><div class="nums" id="n0"></div><div id="tp0" class="de"></div>'+micH(2)+'<button class="act" id="w2">Weiter zu Teil 3</button></div>'
++'<div class="pn" data-p="2" style="display:none"><h3>Teil 3 · Anderes Thema</h3><p>Wählen Sie eine andere Nummer für ein anderes Thema.</p><div class="nums" id="n1"></div><div id="tp1" class="de"></div>'+micH(3)+'<button class="act" id="ck3">Korrigieren</button></div>'
++'</div>';
+function go(i){b.querySelectorAll(".pn").forEach(function(p){p.style.display=+p.dataset.p===i?"":"none"})}
+function submit(){
+  window.__sm();
+  var t0=document.getElementById("mtx2").value.trim(),t1=document.getElementById("mtx3").value.trim();
+  var tps=[pick[0]<0?"(nicht gewählt)":P[0][pick[0]],pick[1]<0?"(nicht gewählt)":P[1][pick[1]]];
+  window.__sc(tps,[t0,t1]);
+}
+function round(r){
+  var nums=document.getElementById("n"+r),tp=document.getElementById("tp"+r);
+  P[r].forEach(function(t,k){var bt=document.createElement("button");bt.textContent=k+1;bt.onclick=function(){
+    if(pick[r]>=0)return;pick[r]=k;
+    nums.querySelectorAll("button").forEach(function(x){x.disabled=true});bt.classList.add("on");
+    tp.innerHTML="";var bb=document.createElement("b");bb.textContent="Thema "+(k+1);var pp=document.createElement("p");pp.textContent=t;var hn=document.createElement("p");hn.textContent="Sprechen Sie etwa 2 Minuten über das Thema. Sagen Sie Ihre Meinung und begründen Sie sie.";tp.appendChild(bb);tp.appendChild(pp);tp.appendChild(hn);
+    window.__go(180);
+    window.__auto=function(){ if(r===0){window.__sm();go(2)}else{submit()} };
+  };nums.appendChild(bt)});
+}
+mic(1);mic(2);mic(3);
+round(0);round(1);
+document.getElementById("s1").onclick=function(){window.__sm();go(1)};
+document.getElementById("w2").onclick=function(){if(pick[0]<0)return;window.__sm();window.__stopT();go(2)};
+document.getElementById("ck3").onclick=submit;
+}
+T=T.concat(TP.map(function(t){return "Thema: "+t+". Schreiben Sie einen Beitrag (ca. 100 Wörter) und äußern Sie Ihre Meinung zum Thema „"+t+"“:|Was verbinden Sie persönlich mit diesem Thema?|Welche Vorteile und Nachteile hat es?|Wie ist die Situation in Ihrem Heimatland?|Was empfehlen Sie den Menschen? Warum?"}));
 function ex(de){
 var b=document.getElementById("body"),L=window.__lv;b.innerHTML="";
 if(L!=="B1"){b.innerHTML="<p>Für B2 gibt es derzeit keine Inhalte.</p>";return}
 if(de==="Schreiben"){rs(b)}
-else if(de==="Sprechen"){
-b.innerHTML='<div class="tabs"><button class="tb on" data-t="0">Prüfungsthemen</button><button class="tb" data-t="1">PDF-Themen (52)</button></div><div class="pn" data-p="0"><p>Wählen Sie eine Nummer und sprechen Sie:</p><div class="nums" id="nm"></div><div id="tp" class="de"></div><div id="rc"></div></div><div class="pn" data-p="1" style="display:none"><p>52 zusätzliche B1-Themen aus dem PDF. Wählen Sie ein Thema:</p><div class="nums" id="pdf-nm"></div><div id="pdf-tp" class="de"></div><div id="pdf-rc"></div></div>';
-tw(b);
-var nm=document.getElementById("nm"),mr,ch=[];
-function recorder(target){document.getElementById(target).innerHTML='<button class="act" id="rs-'+target+'">Aufnahme starten</button><button class="act" id="rp-'+target+'" disabled>Stopp</button><audio id="au-'+target+'" controls style="width:100%;margin-top:8px"></audio>';
-document.getElementById("rs-"+target).onclick=function(){navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){ch=[];mr=new MediaRecorder(st);window.__mr=mr;mr.ondataavailable=function(e){ch.push(e.data)};mr.onstop=function(){st.getTracks().forEach(function(t){t.stop()});document.getElementById("au-"+target).src=URL.createObjectURL(new Blob(ch,{type:mr.mimeType}))};mr.start();document.getElementById("rp-"+target).disabled=false;document.getElementById("rs-"+target).disabled=true}).catch(function(){alert("Bitte erlauben Sie den Mikrofonzugriff.")})};
-document.getElementById("rp-"+target).onclick=function(){if(mr&&mr.state!=="inactive")mr.stop();this.disabled=true;document.getElementById("rs-"+target).disabled=false}}
-for(var k=0;k<10;k++)(function(k){var bt=document.createElement("button");bt.textContent=k+1;bt.onclick=function(){var a=T[SP[k]].split("|");document.getElementById("tp").innerHTML='<b>Thema '+(k+1)+'</b><p>'+a[0]+'</p><ul>'+a.slice(1).map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul>';recorder("rc")};nm.appendChild(bt)})(k);
-var pnm=document.getElementById("pdf-nm");PDF_THEMES.forEach(function(x,k){var bt=document.createElement("button");bt.textContent=k+1;bt.title=x.title;bt.onclick=function(){document.getElementById("pdf-tp").innerHTML='<h3>'+(k+1)+'. '+x.title+'</h3><p><b>Leitfragen zum Sprechen:</b></p><ul><li>Was wissen Sie über dieses Thema?</li><li>Welche Erfahrungen haben Sie persönlich damit?</li><li>Welche Vorteile und Nachteile sehen Sie?</li><li>Wie ist Ihre Meinung dazu?</li></ul><p class="wl">Quelle: PDF „ECL B1 – Sprechen“, Seite '+x.page+'.</p>';recorder("pdf-rc")};pnm.appendChild(bt)})
-}
+else if(de==="Sprechen"){spr(b)}
 else if(de==="Lesen"){rl(b)}
 else{rh(b)}}
 var LS=[
@@ -275,7 +326,7 @@ function rs(b){var ia=[],im=[];T.forEach(function(t,i){var h=t.split("|")[0];(/E
 var p1=ia[Math.random()*ia.length|0],p2=im[Math.random()*im.length|0];
 b.innerHTML='<div class="de">'+TB+'<div class="pn" data-p="0">'+task(p1,0)+'</div><div class="pn" data-p="1" style="display:none">'+task(p2,1)+'</div></div>';
 tw(b);b.insertAdjacentHTML("beforeend",'<button class="act" id="cks">Korrigieren</button>');document.getElementById("cks").onclick=function(){document.getElementById("ov-chk").classList.add("on")};window.__sch=[p1,p2];window.__auto=function(){window.__corr()};b.querySelectorAll("textarea").forEach(function(w){w.oninput=function(){var n=w.value.trim()?w.value.trim().split(/\s+/).length:0;document.getElementById("wc"+w.dataset.c).textContent=n+" Wörter"}})}
-function lockEx(){document.querySelectorAll("textarea").forEach(function(t){t.disabled=true});if(window.__mr&&window.__mr.state==="recording")window.__mr.stop();speechSynthesis.cancel()}
+function lockEx(){if(window.__sm)window.__sm();document.querySelectorAll("textarea").forEach(function(t){t.disabled=true});if(window.__mr&&window.__mr.state==="recording")window.__mr.stop();speechSynthesis.cancel()}
 
 (function(){
 var TOTAL=31*60,left=TOTAL,iv=null,level="B1";window.__lv="B1";
@@ -288,7 +339,7 @@ if(left<=0){stop();lockEx();$("ov-exit").classList.remove("on");$("ov-chk").clas
 if(window.__auto){var f=window.__auto;window.__auto=null;$("end-msg").textContent="Sie werden zur Korrektur weitergeleitet …";$("done").style.display="none";$("ov-end").classList.add("on");
 setTimeout(function(){$("ov-end").classList.remove("on");f()},2500)}else{$("ov-end").classList.add("on")}}}
 function start(name,de){left=TOTAL;$("t").textContent=fmt(left);$("t").classList.remove("low");
-$("ex-title").textContent=de+" · "+level;window.__auto=null;show("v-exam");stop();window.__lv=level;ex(de);$("t").style.display=(de==="Hören")?"none":"";if(de!=="Hören")iv=setInterval(tick,1000)}
+$("ex-title").textContent=de+" · "+level;window.__auto=null;show("v-exam");stop();window.__lv=level;ex(de);var hd=(de==="Hören"||de==="Sprechen");$("t").style.display=hd?"none":"";if(!hd)iv=setInterval(tick,1000)}
 function toSections(){stop();lockEx();window.__auto=null;$("done").style.display="";$("end-msg").textContent="Die Prüfungszeit von 31 Minuten ist vorbei.";$("ov-chk").classList.remove("on");$("ov-exit").classList.remove("on");$("ov-end").classList.remove("on");show("v-sec")}
 document.querySelectorAll(".lvl").forEach(function(b){b.onclick=function(){level=b.dataset.l;window.__lv=level;$("lv-title").textContent="Niveau "+level;show("v-sec")}});
 document.querySelectorAll(".s").forEach(function(b){b.onclick=function(){start(b.dataset.s,b.dataset.de)}});
@@ -296,9 +347,9 @@ $("back").onclick=function(){show("v-level")};
 $("exit").onclick=function(){$("ov-exit").classList.add("on")};
 $("stay").onclick=function(){$("ov-exit").classList.remove("on")};
 $("leave").onclick=toSections;
-window.__fin=function(s,t){stop();lockEx();$("score").textContent=s+" / "+t;show("v-res")};
+window.__fin=function(s,t){stop();lockEx();$("score").textContent=Math.round(s/t*60)+" / 60";show("v-res")};
 $("resx").onclick=toSections;
-window.__corr=function(){stop();lockEx();window.__auto=null;var ta=document.querySelectorAll("textarea.wa"),box=$("corr-box"),pr="Bitte korrigiere meine ECL-B1-Schreibaufgaben und bewerte beide Texte zusammen mit insgesamt 25 Punkten. Nenne auch die wichtigsten Fehler und Verbesserungen.\n\n";box.innerHTML="";
+window.__corr=function(){stop();lockEx();window.__auto=null;var ta=document.querySelectorAll("textarea.wa"),box=$("corr-box"),pr="Bitte korrigiere meine ECL-B1-Schreibaufgaben und bewerte beide Teile zusammen mit insgesamt 60 Punkten. Nenne auch die wichtigsten Fehler und Verbesserungen.\n\n";box.innerHTML="";
 window.__sch.forEach(function(i,k){var t=ta[k].value.trim(),n=t?t.split(/\s+/).length:0,a=T[i].split("|"),d=document.createElement("div"),h=document.createElement("h3"),x=document.createElement("div");
 d.className="cb";h.textContent="Teil "+(k+1)+" · Aufgabe "+(i+1)+" · "+n+" Wörter";x.className="txt";x.textContent=t||"(kein Text)";d.appendChild(h);d.appendChild(x);box.appendChild(d);
 pr+="Teil "+(k+1)+", Aufgabe: "+a.join(" | ")+"\nMein Text:\n"+(t||"(kein Text)")+"\n\n"});
@@ -306,7 +357,14 @@ $("corr-pr").value=pr;show("v-corr");window.__ai(pr)};
 window.__ai=function(pr){var o=$("corr-ai"),nf="Automatische Korrektur nicht verfügbar. Kopieren Sie den Text unten.";o.style.display="block";o.textContent="Korrektur wird erstellt …";
 if(!window.claude||!claude.use){o.textContent=nf;return}
 claude.use("sample").then(function(sp){if(!sp){o.textContent=nf;return}
-return sp(pr+"Antworte auf einfachem Deutsch (Niveau B1). Beginne mit der Gesamtnote im Format 'Note: X/25'. Danach kurze Rückmeldung zu Inhalt, Grammatik, Wortschatz und Aufbau. Nenne die wichtigsten Fehler mit der richtigen Form.",{modelTier:"default",cache:false,onText:function(e){o.textContent=e.text}}).then(function(r){o.textContent=r.text})}).catch(function(){o.textContent=nf})};
+return sp(pr+"Antworte auf einfachem Deutsch (Niveau B1). Beginne mit der Gesamtnote im Format 'Note: X/60'. Danach kurze Rückmeldung zu Inhalt, Grammatik, Wortschatz und Aufbau. Nenne die wichtigsten Fehler mit der richtigen Form.",{modelTier:"default",cache:false,onText:function(e){o.textContent=e.text}}).then(function(r){o.textContent=r.text})}).catch(function(){o.textContent=nf})};
+window.__go=function(sec){stop();left=sec;$("t").textContent=fmt(left);$("t").classList.remove("low");$("t").style.display="";iv=setInterval(tick,1000)};
+window.__stopT=function(){stop()};
+window.__sc=function(topics,texts){stop();lockEx();window.__auto=null;show("v-corr");
+var box=$("corr-box");box.textContent="";var all="";
+topics.forEach(function(tp,i){var h=document.createElement("div");h.className="cb";var t=document.createElement("h3");t.textContent="Thema "+(i+1)+": "+tp;var x=document.createElement("div");x.className="txt";x.textContent=texts[i]||"(kein Text)";h.appendChild(t);h.appendChild(x);box.appendChild(h);all+="Thema "+(i+1)+": "+tp+"\nMein Text:\n"+(texts[i]||"(kein Text)")+"\n\n"});
+var pr="Bitte bewerte meine mündliche ECL-B1-Prüfung (Sprechen, Teil 2 und Teil 3) insgesamt mit 60 Punkten. Das sind meine gesprochenen Texte (Transkripte):\n\n"+all+"Bewerte Aufgabenerfüllung, Flüssigkeit, Grammatik und Wortschatz. Nenne die wichtigsten Fehler mit der richtigen Form und gib Verbesserungsvorschläge.";
+$("corr-pr").value=pr;window.__ai(pr)};
 $("chk-go").onclick=function(){$("ov-chk").classList.remove("on");window.__corr()};
 $("chk-back").onclick=function(){$("ov-chk").classList.remove("on")};
 $("corr-x").onclick=toSections;
