@@ -195,30 +195,41 @@ var TP=["Sehenswürdigkeiten","Kommunikation im Alltag","Freizeitprogramme im So
 function micH(k){return '<p class="gt" id="mst'+k+'">Mikrofon wird vorbereitet …</p><div class="row"><button class="act" id="mon'+k+'">Aufnahme starten</button><button class="act" id="moff'+k+'" disabled>Stopp</button></div><textarea class="sp" id="mtx'+k+'" placeholder="Ihr Text erscheint hier. Sie können ihn auch tippen."></textarea>'}
 function mic(k){
 var E=function(i){return document.getElementById(i+k)},st=E("mst"),on=E("mon"),off=E("moff"),tx=E("mtx");
-var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,dict=null,base="",fin="",cur="";
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,dict=null,fin="",cur="",stream=null,limit=null,seconds=30;
 function sync(){tx.value=(fin+" "+cur).trim()}
-function idle(){on.disabled=false;off.disabled=true}
-function live(){on.disabled=true;off.disabled=false}
-function none(){st.textContent="Kein Mikrofon verfügbar. Bitte tippen Sie Ihren Text.";on.disabled=true}
+function release(){if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+function idle(){if(limit){clearInterval(limit);limit=null}release();on.disabled=false;off.disabled=true}
+function live(){on.disabled=true;off.disabled=false;var left=seconds;st.textContent="Sie sprechen … 00:30";limit=setInterval(function(){left--;st.textContent="Sie sprechen … 00:"+String(Math.max(left,0)).padStart(2,"0");if(left<=0)stopRecording()},1000)}
+function none(msg){st.textContent=msg||"Kein Mikrofon verfügbar. Bitte tippen Sie Ihren Text.";on.disabled=true}
+function stopRecording(){
+if(limit){clearInterval(limit);limit=null}
+if(dict){try{var p=dict.stop();if(p&&p.then)p.then(function(){},function(){})}catch(x){}}
+if(rec){try{rec.stop()}catch(x){}}
+idle();cur="";sync();st.textContent="Die Sprechzeit von 30 Sekunden ist beendet.";
+}
+function startEngine(){
+if(dict){dict.start().then(function(){live()},function(e){idle();st.textContent=e&&e.code==="not_granted"?"Bitte erlauben Sie den Mikrofonzugriff in den iPhone-Einstellungen bzw. im Browser.":"Die Aufnahme konnte nicht starten. Bitte erneut versuchen."});return}
+if(!SR){idle();none("Spracherkennung wird in diesem Browser nicht unterstützt. Bitte tippen Sie Ihren Text.");return}
+rec=new SR();rec.lang="de-DE";rec.continuous=true;rec.interimResults=true;
+rec.onresult=function(e){var f="",c="";for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)f+=e.results[i][0].transcript+" ";else c+=e.results[i][0].transcript}fin=(fin+" "+f).trim();cur=c;sync()};
+rec.onerror=function(e){idle();st.textContent=e.error==="not-allowed"?"Bitte erlauben Sie den Mikrofonzugriff, damit Sie sprechen können.":"Die Aufnahme wurde unterbrochen."};
+rec.onend=function(){if(limit){idle();cur="";sync();st.textContent="Aufnahme beendet."}};
+try{rec.start();live()}catch(x){idle();st.textContent="Die Aufnahme konnte nicht starten. Bitte erneut versuchen."}
+}
 if(window.claude&&claude.use){claude.use("dictation").then(function(d){
-  if(!d){if(!SR)none();else st.textContent="Mikrofon bereit.";return}
-  dict=d;st.textContent="Mikrofon bereit.";
-  d.onPartial(function(e){cur=e.text;sync()});
-  d.onFinal(function(e){fin=(fin+" "+e.text).trim();cur="";sync()});
-  d.onState(function(e){if(e.state==="idle"){idle();cur="";sync();st.textContent="Aufnahme beendet."}});
- }).catch(function(){if(!SR)none();else st.textContent="Mikrofon bereit."})}
-else if(SR){st.textContent="Mikrofon bereit."}else{none()}
+dict=d||null;
+if(dict){dict.onPartial(function(e){cur=e.text;sync()});dict.onFinal(function(e){fin=(fin+" "+e.text).trim();cur="";sync()});dict.onState(function(e){if(e.state==="idle"&&limit){idle();cur="";sync();st.textContent="Aufnahme beendet."}})}
+st.textContent=(dict||SR)?"Mikrofon bereit. Sie können 30 Sekunden sprechen.":"Spracherkennung nicht verfügbar.";
+if(!dict&&!SR)on.disabled=true;
+}).catch(function(){st.textContent=SR?"Mikrofon bereit. Sie können 30 Sekunden sprechen.":"Spracherkennung nicht verfügbar.";if(!SR)on.disabled=true})}
+else if(SR){st.textContent="Mikrofon bereit. Sie können 30 Sekunden sprechen."}else{none("Spracherkennung nicht verfügbar. Bitte tippen Sie Ihren Text.")}
 on.onclick=function(){
-  if(dict){dict.start().then(function(){st.textContent="Sie sprechen …";live()},function(e){st.textContent=e&&e.code==="not_granted"?"Bitte erlauben Sie den Mikrofonzugriff, damit Sie sprechen können.":"Die Aufnahme konnte nicht starten. Bitte erneut versuchen."});return}
-  if(!SR){none();return}
-  rec=new SR();rec.lang="de-DE";rec.continuous=true;rec.interimResults=true;base=fin;
-  rec.onresult=function(e){var f="",c="";for(var i=0;i<e.results.length;i++){if(e.results[i].isFinal)f+=e.results[i][0].transcript+" ";else c+=e.results[i][0].transcript}fin=(base+" "+f).trim();cur=c;sync()};
-  rec.onerror=function(e){st.textContent=e.error==="not-allowed"?"Bitte erlauben Sie den Mikrofonzugriff, damit Sie sprechen können.":"Die Aufnahme wurde unterbrochen."};
-  rec.onend=function(){idle();cur="";sync();st.textContent="Aufnahme beendet."};
-  try{rec.start();live();st.textContent="Sie sprechen …"}catch(x){st.textContent="Die Aufnahme konnte nicht starten."}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent="Der Browser kann keinen Mikrofonzugriff bereitstellen. Öffnen Sie die App über HTTPS in Safari.";return}
+on.disabled=true;st.textContent="Bitte erlauben Sie den Mikrofonzugriff …";
+navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){stream=s;startEngine()}).catch(function(e){idle();st.textContent=(e&&e.name==="NotAllowedError")?"Mikrofonzugriff verweigert. Erlauben Sie Mikrofonzugriff für diese Website in den iPhone-Einstellungen.":"Mikrofon nicht verfügbar. Prüfen Sie die Berechtigung und versuchen Sie es erneut."});
 };
-off.onclick=function(){if(dict){dict.stop().then(idle,idle)}if(rec){rec.stop()}idle()};
-(window.__stops=window.__stops||[]).push(function(){if(dict){dict.stop().catch(function(){})}if(rec){try{rec.stop()}catch(x){}}});
+off.onclick=stopRecording;
+(window.__stops=window.__stops||[]).push(stopRecording);
 return tx;
 }
 function spr(b){
@@ -233,9 +244,9 @@ b.innerHTML='<div class="de">'
 function go(i){b.querySelectorAll(".pn").forEach(function(p){p.style.display=+p.dataset.p===i?"":"none"})}
 function submit(){
   window.__sm();
-  var t0=document.getElementById("mtx2").value.trim(),t1=document.getElementById("mtx3").value.trim();
+  var t0=document.getElementById("mtx1").value.trim(),t1=document.getElementById("mtx2").value.trim(),t2=document.getElementById("mtx3").value.trim();
   var tps=[pick[0]<0?"(nicht gewählt)":P[0][pick[0]],pick[1]<0?"(nicht gewählt)":P[1][pick[1]]];
-  window.__sc(tps,[t0,t1]);
+  window.__sc(["Vorstellung",tps[0],tps[1]],[t0,t1,t2]);
 }
 function round(r){
   var nums=document.getElementById("n"+r),tp=document.getElementById("tp"+r);
@@ -367,8 +378,8 @@ window.__go=function(sec){stop();left=sec;$("t").textContent=fmt(left);$("t").cl
 window.__stopT=function(){stop()};
 window.__sc=function(topics,texts){stop();lockEx();window.__auto=null;show("v-corr");
 var box=$("corr-box");box.textContent="";var all="";
-topics.forEach(function(tp,i){var h=document.createElement("div");h.className="cb";var t=document.createElement("h3");t.textContent="Thema "+(i+1)+": "+tp;var x=document.createElement("div");x.className="txt";x.textContent=texts[i]||"(kein Text)";h.appendChild(t);h.appendChild(x);box.appendChild(h);all+="Thema "+(i+1)+": "+tp+"\nMein Text:\n"+(texts[i]||"(kein Text)")+"\n\n"});
-var pr="Bitte bewerte meine mündliche ECL-B1-Prüfung (Sprechen, Teil 2 und Teil 3) insgesamt mit 60 Punkten. Das sind meine gesprochenen Texte (Transkripte):\n\n"+all+"Bewerte Aufgabenerfüllung, Flüssigkeit, Grammatik und Wortschatz. Nenne die wichtigsten Fehler mit der richtigen Form und gib Verbesserungsvorschläge.";
+topics.forEach(function(tp,i){var h=document.createElement("div");h.className="cb";var t=document.createElement("h3");t.textContent=(i===0?"Teil 1: ":"Thema "+i+": ")+tp;var x=document.createElement("div");x.className="txt";x.textContent=texts[i]||"(kein Text)";h.appendChild(t);h.appendChild(x);box.appendChild(h);all+="Thema "+(i+1)+": "+tp+"\nMein Text:\n"+(texts[i]||"(kein Text)")+"\n\n"});
+var pr="Bitte bewerte meine mündliche ECL-B1-Prüfung (Sprechen, Teil 1, Teil 2 und Teil 3) insgesamt mit 60 Punkten. Das sind meine gesprochenen Texte (Transkripte):\n\n"+all+"Bewerte Aufgabenerfüllung, Flüssigkeit, Grammatik und Wortschatz. Nenne die wichtigsten Fehler mit der richtigen Form und gib Verbesserungsvorschläge.";
 $("corr-pr").value=pr;window.__ai(pr)};
 $("chk-go").onclick=function(){$("ov-chk").classList.remove("on");window.__corr()};
 $("chk-back").onclick=function(){$("ov-chk").classList.remove("on")};
