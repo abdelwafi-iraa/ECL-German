@@ -424,7 +424,7 @@ $("corr-pr").value=pr;show("v-corr");window.__ai(pr)};
 window.__ai=function(pr){var o=$("corr-ai"),nf="Automatische Korrektur nicht verfügbar. Kopieren Sie den Text unten.";o.style.display="block";o.textContent="Korrektur wird erstellt …";
 if(!window.claude||!claude.use){o.textContent=nf;return}
 claude.use("sample").then(function(sp){if(!sp){o.textContent=nf;return}
-return sp(pr+"Antworte auf einfachem Deutsch (Niveau B1). Beginne mit der Gesamtnote im Format 'Note: X/60'. Danach kurze Rückmeldung zu Inhalt, Grammatik, Wortschatz und Aufbau. Nenne die wichtigsten Fehler mit der richtigen Form.",{modelTier:"default",cache:false,onText:function(e){o.textContent=e.text}}).then(function(r){o.textContent=r.text})}).catch(function(){o.textContent=nf})};
+return sp(pr+"Antworte auf dem Niveau "+window.__lv+". Beginne mit der Gesamtnote im Format 'Note: X/60'. Danach kurze Rückmeldung zu Inhalt, Grammatik, Wortschatz und Aufbau. Nenne die wichtigsten Fehler mit der richtigen Form.",{modelTier:"default",cache:false,onText:function(e){o.textContent=e.text}}).then(function(r){o.textContent=r.text})}).catch(function(){o.textContent=nf})};
 window.__go=function(sec){stop();left=sec;$("t").textContent=fmt(left);$("t").classList.remove("low");$("t").style.display="";iv=setInterval(tick,1000)};
 window.__stopT=function(){stop()};
 window.__sc=function(topics,texts){stop();lockEx();window.__auto=null;show("v-corr");
