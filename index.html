@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Deutschprüfung</title>
 <meta name="claude:search" content="تطبيق تجربة امتحان للغة الألمانية للناطقين بالعربية. يختار الممتحَن المستوى B1 أو B2 ثم أحد أربعة أقسام: كتابي، شفوي، فهم مقروء، استماع. يبدأ عدّاد تنازلي من 31 دقيقة مع زر خروج ونافذة تأكيد. يشبه امتحان ECL التجريبي.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -79,6 +79,9 @@ body.lv p.sub{font-size:20px;margin-bottom:36px}
 body.lv .levels{grid-template-columns:1fr;gap:22px}
 body.lv .lvl{background:#1e40af;color:#fff;border:0;border-radius:20px;padding:46px 10px;font-size:58px;letter-spacing:2px}
 body.lv .lvl:hover,body.lv .lvl:focus-visible{background:#1d3a9e;outline:3px solid #fff}
+
+/* Prevent accidental double-tap zoom on touch screens */
+html, body, button, input, textarea, select { touch-action: manipulation; }
 </style>
 </head>
 <body class="lv">
